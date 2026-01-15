@@ -17,11 +17,14 @@ class MovieResponse(BaseModel):
         "from_attributes": True
     }
 
-
-class MoviesReportSummary(BaseModel):
+class MoviesReportSummaryResponse(BaseModel):
     total_movies: int
     total_units: int
     total_price: float
+
+    model_config = {
+        "from_attributes": True
+    }
 
 
 class DeleteMovieResponse(BaseModel):

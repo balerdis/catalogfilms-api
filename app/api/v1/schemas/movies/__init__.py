@@ -3,8 +3,8 @@ from .create import MovieCreate
 from .update import MovieUpdate
 from .responses import (
     MovieResponse,
-    MoviesReportSummary,
     DeleteMovieResponse,
+    MoviesReportSummaryResponse
 )
 
 __all__ = [
@@ -12,6 +12,6 @@ __all__ = [
     "MovieCreate",
     "MovieUpdate",
     "MovieResponse",
-    "MoviesReportSummary",
     "DeleteMovieResponse",
+    "MoviesReportSummaryResponse"
 ]

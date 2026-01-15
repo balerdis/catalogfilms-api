@@ -1,10 +1,12 @@
+# app/api/v1/endpoints/movies.py
 from app.api.v1.schemas.movies import (
     MovieCreate,
     MovieUpdate,
     MovieResponse,
-    MoviesReportSummary,
     DeleteMovieResponse,
+    MoviesReportSummaryResponse
 )
+from app.core.services.dto.movie.report_summary_dto import MoviesReportSummaryDTO
 
 from pegasus_framework.api.v1.schemas.generic import ApiResponse
 from fastapi import status, APIRouter
@@ -83,7 +85,7 @@ def get_movies(
 
 # #####################GET REPORT RESUMEN################
 @router.get("/reporte_resumen"
-            , response_model=ApiResponse[MoviesReportSummary]
+            , response_model=ApiResponse[MoviesReportSummaryResponse]
             , status_code=status.HTTP_200_OK
             , description="Reporte. Conteos y valor del inventario, filtros parciales por genero, director y año"
             )
@@ -91,13 +93,13 @@ def get_reporte_resumen(
     filters: ReportFilterDTO = Depends(),
 ):
     service = MovieService()
-    reporte = service.get_reporte_resumen(filters)
+    reporte: MoviesReportSummaryDTO = service.get_reporte_resumen(filters)
 
     return ApiResponse(
         status="success",
         message="La consulta fue realizada exitosamente",
         errors=[],
-        data=reporte
+        data=MoviesReportSummaryResponse.model_validate(reporte)
     )
 
 # #####################GET TOP POR PRECIO################
