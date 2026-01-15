@@ -608,3 +608,34 @@ Esto preserva:
 
 > **La aplicación es soberana sobre su base de datos.  
 > El framework ofrece piezas; la aplicación toma decisiones.**
+
+---
+# 12. Arquitectura de la capa de servicios
+
+## 12.1. Visión general
+
+La capa de servicios representa el **Application Layer** del sistema y es responsable de:
+
+- Implementar los casos de uso del negocio.
+- Orquestar entidades, repositorios y unidades de trabajo mediante abstracciones.
+- Aplicar reglas de negocio y políticas de la aplicación.
+- Producir y consumir DTOs como mecanismo de intercambio de datos entre capas internas.
+
+### 12.1.1. DTOs y resultados agregados
+
+Los resultados agregados de negocio (por ejemplo: reports, summaries, analytics):
+
+- **Siempre se modelan como DTOs** en la capa de servicios.
+- No conocen ni dependen de HTTP, FastAPI ni de schemas de la API.
+- Pueden ser reutilizados por distintos adaptadores de entrada (API, CLI, jobs, etc.).
+
+La capa API es responsable de:
+
+- Recibir requests HTTP mediante schemas específicos de la API.
+- Mapear los DTOs retornados por la capa de servicios a schemas HTTP de response.
+- Definir y versionar los contratos públicos expuestos a los clientes.
+
+El flujo lógico completo de una request es el siguiente:
+```text
+HTTP Schema  →  DTO  →  Entity / Use Case  →  DTO  →  HTTP Response Schema
+```
