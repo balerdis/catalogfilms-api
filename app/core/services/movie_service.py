@@ -1,9 +1,10 @@
-from app.api.v1.schemas.movies import MovieCreate, MovieUpdate, MovieResponse, MoviesReportSummary
+from app.api.v1.schemas.movies import MovieCreate, MovieUpdate, MovieResponse
 from app.api.v1.schemas.genres.responses import GenreResponse
 from pegasus_framework.business.base_service import BaseService
 from app.core.services.dto.movie.search_dto import MovieSearchDTO
 from app.core.services.dto.movie.report_filter_dto import ReportFilterDTO
 from app.core.services.dto.movie.list_dto import MovieListDTO
+from app.core.services.dto.movie.report_summary_dto import MoviesReportSummaryDTO   
 from pegasus_framework.db.unit_of_work.sqlalchemy_uow import SqlAlchemyUnitOfWork
 from app.core.database.repositories.movie_repository import MovieRepository
 
@@ -51,7 +52,7 @@ class MovieService(BaseService):
     def get_reporte_resumen(
         self
         , filters: ReportFilterDTO
-    ) -> MoviesReportSummary:
+    ) -> MoviesReportSummaryDTO:
         with SqlAlchemyUnitOfWork() as uow:
             repo = uow.repo(MovieRepository)
             reporte = repo.get_reporte_resumen(
@@ -60,7 +61,7 @@ class MovieService(BaseService):
                 filters.year_from, 
                 filters.year_to            
             )
-            return MoviesReportSummary(
+            return MoviesReportSummaryDTO(
                 total_movies=reporte.total_movies,
                 total_units=reporte.total_units,
                 total_price=float(reporte.total_price or 0),
